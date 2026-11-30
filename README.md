@@ -113,6 +113,9 @@ Global agent instructions live in `home/.agents/AGENTS.md`, installed as
 symlinks to that shared source, so Pi and OpenCode receive the same guidance
 without duplicated files. Edit the shared source to update both harnesses.
 
+For Grok Bot, follow the [manual copy-and-paste setup](docs/grok-bot-instructions.md)
+to add the portable Executor/Memory policy to each bot's persistent instructions.
+
 ## Pi
 
 Local extensions live in `home/.pi/agent/extensions/`:
