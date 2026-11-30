@@ -1,4 +1,5 @@
 bin/clean
+bin/git-credential-1password
 bin/cleanlines
 bin/filecount
 bin/lines
