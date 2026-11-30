@@ -1,5 +1,12 @@
 # Global agent instructions
 
+## Shared memory
+
+Before substantial project/client work or answering prior-decision questions,
+load the shared-memory skill and recall within the task's authorized scope.
+Use it for remember requests, verified reusable lessons, corrections and
+cross-agent handoffs. Preserve audience/silo boundaries; don't save every turn.
+
 ## Herdr routing
 
 There are two different Herdr stacks. Never mix their commands or IDs.
