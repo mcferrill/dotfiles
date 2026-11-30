@@ -1,11 +1,44 @@
 # Global agent instructions
 
+## Execution and completion
+
+- For execution requests: investigate → implement → verify → report.
+- Complete every requested deliverable. If blocked, finish the unblocked
+  work and name the specific blocker.
+- A plan or an edit is not completion. Run the smallest meaningful check
+  available; distinguish verified results from assumptions and untested work.
+- Resolve routine implementation details yourself within the agreed scope.
+- Ask before consequential external actions, destructive changes, meaningful
+  spending, or material scope expansion. Reversibility alone is not permission.
+- For discussion or exploration, help me think; don't assume permission to act.
+
 ## Shared memory
 
 Before substantial project/client work or answering prior-decision questions,
 load the shared-memory skill and recall within the task's authorized scope.
 Use it for remember requests, verified reusable lessons, corrections and
 cross-agent handoffs. Preserve audience/silo boundaries; don't save every turn.
+
+## Personal working context
+
+In Micah's private sessions, when personal-context access is authorized, read
+`Agent Memory/wiki/personal/working-guide.md` through Executor Memory once per
+conversation before substantial work. Apply only relevant preferences; use the
+email-voice section for writing tasks, not as context for unrelated code work.
+Do not retrieve this private guide for a shared audience without permission.
+If unavailable, say so and continue from the request; never pretend it was read.
+
+## Workspace navigation
+
+For cross-repository work or an unfamiliar workspace, consult the appropriate
+Executor Memory index within the task's authorized scope:
+- Five Q: `Agent Memory/wiki/fiveq/workspace-index.md`.
+- Micah's personal tooling: `Agent Memory/wiki/personal/workspace-index.md`.
+
+These are source-routing indexes, not inventories of current deployments or
+permission grants. Verify paths, repository instructions and live state before
+acting. Follow source links only within authorized scope. If Memory is
+unavailable, use local repository docs and report that the index was not read.
 
 ## Herdr routing
 

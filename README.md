@@ -113,6 +113,13 @@ Global agent instructions live in `home/.agents/AGENTS.md`, installed as
 symlinks to that shared source, so Pi and OpenCode receive the same guidance
 without duplicated files. Edit the shared source to update both harnesses.
 
+The shared policy defines execution/completion checks and scoped Executor Memory
+routes. Micah's reviewed working preferences live at
+`Agent Memory/wiki/personal/working-guide.md`; workspace indexes live under the
+`personal/` and `fiveq/` wiki silos as `workspace-index.md`. These are lightweight
+pointers, not a second client database. The Five Q index records client-intelligence
+(Rivendell) as a possible successor, not an already completed migration.
+
 For Grok Bot, follow the [manual copy-and-paste setup](docs/grok-bot-instructions.md)
 to add the portable Executor/Memory policy to each bot's persistent instructions.
 

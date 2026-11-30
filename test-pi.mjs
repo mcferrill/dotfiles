@@ -73,11 +73,19 @@ try {
 
 let settings;
 const sharedInstructions = new URL("./home/.agents/AGENTS.md", import.meta.url);
+const instructionText = await readFile(sharedInstructions, "utf8");
+for (const heading of ["Execution and completion", "Personal working context", "Workspace navigation"]) {
+  assert.ok(instructionText.includes(`## ${heading}\n`), `Missing shared policy: ${heading}`);
+}
+for (const note of ["personal/working-guide", "personal/workspace-index", "fiveq/workspace-index"]) {
+  assert.ok(instructionText.includes(`Agent Memory/wiki/${note}.md`), `Missing Memory route: ${note}`);
+}
+assert.ok(instructionText.includes("Reversibility alone is not permission."));
 for (const path of ["home/.pi/agent/AGENTS.md", "home/.config/opencode/AGENTS.md"]) {
   const entry = new URL(path, import.meta.url);
   assert.equal(await readlink(entry), "../../.agents/AGENTS.md");
   assert.equal(await realpath(entry), await realpath(sharedInstructions));
-  assert.equal(await readFile(entry, "utf8"), await readFile(sharedInstructions, "utf8"));
+  assert.equal(await readFile(entry, "utf8"), instructionText);
 }
 try {
   settings = JSON.parse(await readFile(new URL("./home/.pi/agent/settings.json", import.meta.url), "utf8"));
@@ -86,9 +94,9 @@ try {
 }
 assert.ok(settings.packages.every((p) => !["npm:pi-context-view", "npm:remote-pi"].includes(typeof p === "string" ? p : p.source)));
 assert.ok(settings.skills.every((p) => /^-?~\//.test(p)));
-const ignored = ["home/.pi/agent/auth.json", "home/.pi/agent/mcp-auth.json", "home/.pi/agent/mcp-oauth/token.json", "home/.pi/agent/mcp-cache.json", "home/.pi/agent/npm/package.json", "home/.pi/agent/git/repo/a.ts", "home/.pi/agent/sessions/test.jsonl", ".pi/sessions/test.jsonl", "home/.pi/agent/extensions/tool/node_modules/test.js"];
+const ignored = ["home/.pi/agent/mcp.json", "home/.pi/agent/auth.json", "home/.pi/agent/mcp-auth.json", "home/.pi/agent/mcp-oauth/token.json", "home/.pi/agent/mcp-cache.json", "home/.pi/agent/npm/package.json", "home/.pi/agent/git/repo/a.ts", "home/.pi/agent/sessions/test.jsonl", ".pi/sessions/test.jsonl", "home/.pi/agent/extensions/tool/node_modules/test.js"];
 assert.deepEqual(execFileSync("git", ["check-ignore", "--no-index", "--stdin"], { input: ignored.join("\n") + "\n", encoding: "utf8", cwd: new URL(".", import.meta.url) }).trim().split("\n"), ignored);
-for (const path of ["home/.pi/agent/settings.json", "home/.pi/agent/mcp.json", "home/.pi/agent/cloak.json", "home/.pi/agent/extensions/save-md.ts", "home/.agents/skills/herdr/SKILL.md"]) {
+for (const path of ["home/.pi/agent/settings.json", "home/.pi/agent/cloak.json", "home/.pi/agent/extensions/save-md.ts", "home/.agents/skills/herdr/SKILL.md"]) {
   assert.throws(() => execFileSync("git", ["check-ignore", "--no-index", path], { cwd: new URL(".", import.meta.url) }), { status: 1 });
 }
 console.log("Pi checks passed: shared instructions, Git guard, Markdown saving, portable paths, package removal, and ignore rules.");
