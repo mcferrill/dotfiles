@@ -34,6 +34,7 @@ home/.pi/agent/mcp.json
 **/.pi/**/mcp-cache.json
 **/.pi/**/mcp-npx-cache.json
 **/.pi/**/sessions/
+**/.pi/**/memory-sync/
 **/.pi/**/todos/
 **/.pi/**/node_modules/
 home/.pi/agent/npm/

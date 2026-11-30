@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Install the client only; authentication and sync consent remain manual.
+set -euo pipefail
+
+if [[ $# -ne 0 ]]; then
+  echo 'Usage: bin/memory-setup (optional: MEMORY_REPO_DIR, PI_CODING_AGENT_DIR)' >&2
+  exit 2
+fi
+repo="${MEMORY_REPO_DIR:-$HOME/projects/executor-memory}"
+agent="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+for cmd in node npm git gitleaks pi; do
+  command -v "$cmd" >/dev/null || { echo "Missing prerequisite: $cmd" >&2; exit 1; }
+done
+node --input-type=module - "$agent/mcp.json" <<'JS'
+import { readFileSync } from 'node:fs';
+const [major, minor] = process.versions.node.split('.').map(Number);
+if (major < 22 || (major === 22 && minor < 19)) {
+  console.error('Memory requires Node 22.19+ on PATH.');
+  process.exit(1);
+}
+try {
+  const config = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+  const server = config.mcpServers?.executor;
+  if (!server || server.enabled === false || server.disabled === true || !server.url?.startsWith('https://')) {
+    throw new Error('missing enabled HTTPS executor server');
+  }
+} catch {
+  console.error('Configure the user-level mcp.json executor server first; see docs/memory.md.');
+  process.exit(1);
+}
+JS
+
+# Never replace an unrelated extension or update an existing checkout implicitly.
+[[ "$repo" == /* && "$agent" == /* ]] || { echo 'Directory overrides must be absolute paths.' >&2; exit 1; }
+link="$agent/extensions/executor-memory"
+if [[ -e "$link" || -L "$link" ]]; then
+  [[ -L "$link" && "$(readlink "$link")" == "$repo/pi" ]] || {
+    echo "Refusing to replace existing extension: $link" >&2; exit 1;
+  }
+fi
+if [[ ! -e "$repo" ]]; then
+  mkdir -p "$(dirname "$repo")"
+  git clone git@github.com:mcferrill/executor-memory.git "$repo"
+fi
+[[ -f "$repo/pi/package-lock.json" && -f "$repo/pi/sync.mjs" ]] || {
+  echo "Not an executor-memory checkout: $repo" >&2; exit 1;
+}
+npm --prefix "$repo/pi" ci --ignore-scripts
+mkdir -p "$agent/extensions"
+if [[ ! -L "$link" ]]; then ln -s "$repo/pi" "$link"; fi
+printf '%s\n' 'Memory client installed. No login or sync activation performed.' \
+  'Fully quit/restart Pi, then run:' \
+  '  /memory-sync login' '  /memory-sync start' '  /memory-sync status' \
+  'Warning: start requests consent to backfill local sessions into shared Memory.'

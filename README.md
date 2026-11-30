@@ -42,6 +42,13 @@ Some things like SSH keys or private configs shouldn't be used. You can use a se
   - [karabiner](https://karabiner-elements.pqrs.org/) - keyboard customization (more easily generated with [this](https://github.com/mxstbr/karabiner))
   - [aerospace](https://github.com/nikitabobko/AeroSpace) - window manager (like i3)
 
+## Memory sync
+
+To connect another Linux or macOS machine to the existing Executor Memory
+server, follow [the Memory setup guide](docs/memory.md), then run
+`./bin/memory-setup`. Setup is opt-in: credentials, sync consent, and machine
+state stay local. Run `node test-memory-setup.mjs` to check the bootstrap.
+
 ## Herdr app
 
 Shared settings, keybindings, layouts, themes, and mod sources live under
