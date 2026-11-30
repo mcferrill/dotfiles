@@ -193,7 +193,7 @@
                         "product_id": 25431,
                         "vendor_id": 51984
                     },
-                    "ignore": true,
+                    "ignore": false,
                     "ignore_vendor_events": true,
                     "simple_modifications": [
                         {
