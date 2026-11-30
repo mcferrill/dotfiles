@@ -1,0 +1,21 @@
+[settings.dotfiles]
+root = "{{config_root}}"
+
+# ponytail: common files only until `mise run setup` selects this machine.
+[bootstrap]
+dotfile_groups = ["home"]
+
+[dotfile_groups.home]
+root = "home"
+manifest = "git"
+
+[dotfile_groups.home.entries]
+"~/.config/herdr-app/mods" = { mode = "copy" }
+
+[dotfile_groups.arch]
+root = "home-arch"
+manifest = "git"
+
+[dotfile_groups.darwin]
+root = "home-darwin"
+manifest = "git"

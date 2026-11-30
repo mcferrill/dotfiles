@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+#MISE description="Detect this machine and select its dotfile groups (no deployment)"
+set -euo pipefail
+
+select_groups() {
+  case "$(uname -s)" in
+    Darwin) printf '"home", "darwin"\n' ;;
+    Linux)
+      if command -v omarchy >/dev/null 2>&1; then
+        printf '"home", "arch"\n'
+      elif grep -Eq '^ID="?ubuntu"?$' /etc/os-release; then
+        printf '"home"\n'
+      else
+        echo 'Unsupported Linux distribution: select dotfile_groups manually in mise.local.toml.' >&2
+        return 1
+      fi
+      ;;
+    *) echo 'Unsupported platform.' >&2; return 1 ;;
+  esac
+}
+
+main() {
+  local root config groups
+  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+  config="$root/mise.local.toml"
+  if [[ -e "$config" || -L "$config" ]]; then
+    echo "Keeping existing $config; edit it manually to change groups."
+    return 0
+  fi
+  groups="$(select_groups)" || return $?
+  # Refuse to overwrite a config created while detection was running.
+  (set -o noclobber; printf '[bootstrap]\ndotfile_groups = [%s]\n' "$groups" > "$config")
+  printf 'Selected [%s] in %s\nNext: mise dot apply --dry-run\n' "$groups" "$config"
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then main "$@"; fi

@@ -19,6 +19,24 @@ Managed home files live under `home/` and mirror paths below `$HOME`. Platform-s
 
 Packages are declared in `packages.conf` using one entry per line: `scope type package`. Use `all` for shared packages and `darwin`, `ubuntu`, or `arch` for platform-specific entries. Use `auto` for a shared package whose native package type is obvious. Run `./install packages list` to inspect the selected package set.
 
+### Mise dotfile deployment
+
+From the repository, run `mise trust`, then `mise run setup` once. Setup detects
+macOS, Ubuntu, or Omarchy and writes a gitignored `mise.local.toml` selecting
+`home` plus `darwin` on macOS or `arch` on Omarchy. Omarchy is detected by its
+`omarchy` command; other Linux distributions are rejected rather than guessed.
+Existing local config is never overwritten; edit its `[bootstrap] dotfile_groups`
+to change the selection. Until setup, only the common `home` group is selected.
+
+Preview with `mise dot apply --dry-run`, then deploy with `mise dot apply`.
+Use `mise dot diff` and `mise dot status` to inspect deployment. Groups deploy
+Git-indexed files only, and Herdr mods are copied rather than symlinked.
+Back up conflicting destinations before applying; do not use `--force` blindly.
+
+This deploys files only. Keep using `./install` for packages, Herdr activation,
+keyd service setup, and other post-install actions during the migration.
+Run `bash test-mise-setup.sh` to check detection and local-config preservation.
+
 ## Secrets
 
 Some things like SSH keys or private configs shouldn't be used. You can use a secrets manager like bitwarden to store and sync these items.

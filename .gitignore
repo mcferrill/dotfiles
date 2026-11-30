@@ -1,3 +1,6 @@
+# Machine-specific mise dotfile group selection.
+/mise.local.toml
+
 bin/clean
 bin/cleanlines
 bin/filecount
