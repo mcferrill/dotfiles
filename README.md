@@ -45,9 +45,10 @@ Some things like SSH keys or private configs shouldn't be used. You can use a se
 ## MCP servers
 
 For the server inventory and new-machine setup, see [the MCP guide](docs/mcp.md).
-The [portable Pi template](examples/pi-mcp.json) is opt-in: the active MCP config,
-credentials, and OAuth state stay local. OpenCode's tracked config and other
-clients' setup differences are documented in the guide.
+The [portable Pi template](examples/pi-mcp.json) and
+[OpenCode template](examples/opencode.jsonc) are opt-in: active configs,
+credentials, and OAuth state stay local. Copy or merge the templates as
+described in the guide; linking alone does not provision these configs.
 
 ## Memory sync
 

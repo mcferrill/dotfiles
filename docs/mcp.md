@@ -9,13 +9,15 @@ through Executor's search and describe tools.
 
 - This guide and the [Pi template](../examples/pi-mcp.json): commands, endpoints,
   package versions, flags, and credential variable names.
-- The existing [OpenCode config](../home/.config/opencode/opencode.jsonc).
+- The [OpenCode template](../examples/opencode.jsonc), with the same portable
+  server choices as Pi.
 - No credential values, OAuth tokens, session state, or app-generated caches.
 
-Pi's active `~/.pi/agent/mcp.json` stays local and is ignored in this repo.
-The template lives outside `home/` so `./install link` neither installs an
-example config nor overwrites local server choices. Updating the template does
-not automatically update a machine's active config.
+Pi's active `~/.pi/agent/mcp.json` and OpenCode's active
+`~/.config/opencode/opencode.jsonc` stay local. Their corresponding files under
+`home/` are ignored in this repo. Templates live outside `home/` so
+`./install link` neither installs example configs nor overwrites local server
+choices. Updating a template does not automatically update an active config.
 
 ## Pi servers
 
@@ -115,21 +117,55 @@ Keep `mcp-auth.json`, `mcp-oauth/`, and runtime caches local. These Pi paths are
 already ignored by the repo. Never include their contents in setup examples
 or diagnostic reports.
 
+## OpenCode setup
+
+For a machine without an existing OpenCode config, run from the repo root:
+
+```sh
+mkdir -p "$HOME/.config/opencode"
+cp -n examples/opencode.jsonc "$HOME/.config/opencode/opencode.jsonc"
+```
+
+If a config already exists (including `opencode.json`), merge deliberately
+rather than creating competing configs. The template also includes the shared
+update preference and Plannotator plugin. Existing machines may retain a
+symlink into the ignored `home/.config/opencode/opencode.jsonc`; its target is
+local-only and must be provisioned separately on another machine.
+
+As with Pi, replace Executor's placeholder URL and provision its credentials
+locally before enabling it. Use OpenCode's `disabled: false`, not Pi's
+`enabled: true`. Keep real endpoint URLs, machine-specific executable paths,
+credential values, and OAuth state out of the examples. Restart OpenCode after
+changing its configuration (or run `opencode reload`) and run
+`opencode mcp list` in an initialized workspace to verify connections. In
+OpenCode 2.4.3, the CLI can report no servers before a workspace is initialized;
+check `/mcps` in the app as well.
+
+Executor may require OAuth in addition to the Cloudflare Access headers. Leave
+OAuth enabled (the default) and run `opencode mcp auth executor` to complete
+OpenCode's own browser sign-in when prompted. Approve access yourself; do not
+copy Pi's OAuth tokens into OpenCode.
+
 ## Other clients
 
-These entries were found in configuration on the source machine. Their
-connections were not tested as part of this inventory.
+OpenCode's template is maintained alongside Pi's. Cursor and Codex entries below
+were found on the source machine and are not managed here.
 
 | Client | Configured servers | Portability notes |
 | --- | --- | --- |
-| OpenCode | Cloudflare Docs, Context7, Sentry, Chrome DevTools, agent-device, GA4, Five Q Agent Gateway | Config is tracked and linked by dotfiles. It currently nests entries under `mcp.servers`; validate against the installed OpenCode version before treating it as a working setup. GA4 references `{env:GA4_MCP_TOKEN}`. Provision that credential locally; complete any OAuth sign-in per client and machine. |
+| OpenCode | Chrome DevTools, agent-device, Executor, opencode-browse, cua-driver | Opt-in template matches Pi's commands and default states; active config is local-only. Executor has the same placeholder URL and stays disabled until configured. Supply `{env:EXECUTOR_CLIENT_ID}` and `{env:EXECUTOR_CLIENT_SECRET}` locally and complete OpenCode's own Executor OAuth sign-in. |
 | Cursor | Context7, Sentry, Teamwork, Chrome DevTools | Local `~/.cursor/mcp.json` is not managed by this repo. Re-add desired servers explicitly and authenticate in Cursor. Its Chrome entry is not the isolated/headless Pi setup. |
 | Codex | App-managed `node_repl` | Contains application-specific executable paths and environment. Let the Codex app provision it; do not copy it into shared dotfiles. |
 
 Do not copy JSON blocks unchanged between clients. Pi uses `mcpServers`, a
 string `command` plus `args`, and `${NAME}` credential references. OpenCode
-uses different configuration fields and `{env:NAME}` references. OAuth state
-is client-local, not part of portable configuration.
+uses `mcp.servers`, command arrays, `{env:NAME}` references, and `disabled: true`
+instead of Pi's `enabled: false` (OpenCode 2.4.3/current MCP documentation).
+OAuth state is client-local, not part of portable configuration.
+
+See [OpenCode's MCP documentation](https://opencode.ai/docs/mcp-servers/) for
+its client-specific fields. Test the active config on each target machine;
+the templates deliberately do not include a working Executor endpoint.
 
 ## Maintenance
 

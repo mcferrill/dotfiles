@@ -1,0 +1,38 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "update": "auto",
+  "plugins": [
+    "@plannotator/opencode@latest"
+  ],
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--isolated", "--headless", "--no-performance-crux", "--no-usage-statistics"]
+      },
+      "agent-device": {
+        "type": "local",
+        "command": ["npx", "-y", "agent-device@0.20.0", "mcp"]
+      },
+      "executor": {
+        "type": "remote",
+        "url": "https://executor.example.invalid/mcp",
+        "disabled": true,
+        "headers": {
+          "CF-Access-Client-Id": "{env:EXECUTOR_CLIENT_ID}",
+          "CF-Access-Client-Secret": "{env:EXECUTOR_CLIENT_SECRET}"
+        }
+      },
+      "opencode-browse": {
+        "type": "local",
+        "command": ["npx", "-y", "@opencode/browse@latest", "mcp"],
+        "disabled": true
+      },
+      "cua-driver": {
+        "type": "local",
+        "command": ["cua-driver", "mcp"],
+        "disabled": true
+      }
+    }
+  }
+}

@@ -27,6 +27,12 @@ home/.config/herdr-app/mods/*/gpui-kit.d.ts
 home/.config/herdr-app/mods/*/jsconfig.json
 home/.config/herdr-app/**/*.backup.*
 
+# OpenCode private config and local overrides; portable defaults live in examples/.
+home/.config/opencode/opencode.json
+home/.config/opencode/opencode.jsonc
+home/.config/opencode/.env
+home/.config/opencode/.env.*
+
 # Pi private MCP config, credentials, runtime state, and installed packages.
 home/.pi/agent/mcp.json
 **/.pi/**/auth.json
