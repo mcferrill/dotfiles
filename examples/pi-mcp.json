@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--isolated",
+        "--headless",
+        "--no-performance-crux",
+        "--no-usage-statistics"
+      ]
+    },
+    "agent-device": {
+      "command": "npx",
+      "args": ["-y", "agent-device@0.20.0", "mcp"]
+    },
+    "executor": {
+      "url": "https://executor.example.invalid/mcp",
+      "enabled": false,
+      "headers": {
+        "CF-Access-Client-Id": "${EXECUTOR_CLIENT_ID}",
+        "CF-Access-Client-Secret": "${EXECUTOR_CLIENT_SECRET}"
+      }
+    },
+    "opencode-browse": {
+      "command": "npx",
+      "args": ["-y", "@opencode/browse@latest", "mcp"],
+      "description": "Opt-in access to real browser sessions. Enable only when explicitly requested; disable after use.",
+      "enabled": false
+    },
+    "cua-driver": {
+      "command": "cua-driver",
+      "args": ["mcp"],
+      "description": "Optional local desktop control. Install separately and grant the required OS permissions before enabling.",
+      "enabled": false
+    }
+  }
+}

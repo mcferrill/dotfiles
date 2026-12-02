@@ -24,7 +24,7 @@ its `mcpServers` object, preserving any existing servers/settings:
 {
   "mcpServers": {
     "executor": {
-      "url": "https://executor.mcferrill.dev/mcp",
+      "url": "https://executor.example.invalid/mcp",
       "headers": {
         "CF-Access-Client-Id": "${EXECUTOR_ACCESS_CLIENT_ID}",
         "CF-Access-Client-Secret": "${EXECUTOR_ACCESS_CLIENT_SECRET}"
@@ -33,6 +33,9 @@ its `mcpServers` object, preserving any existing servers/settings:
   }
 }
 ```
+
+Replace `https://executor.example.invalid/mcp` with your authorized Executor
+endpoint before connecting; it is a non-resolving placeholder, not a live service.
 
 If using `PI_CODING_AGENT_DIR`, configure `mcp.json` in that directory instead.
 These are environment references, not literal credential values. The background

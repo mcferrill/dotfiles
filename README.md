@@ -42,6 +42,13 @@ Some things like SSH keys or private configs shouldn't be used. You can use a se
   - [karabiner](https://karabiner-elements.pqrs.org/) - keyboard customization (more easily generated with [this](https://github.com/mxstbr/karabiner))
   - [aerospace](https://github.com/nikitabobko/AeroSpace) - window manager (like i3)
 
+## MCP servers
+
+For the server inventory and new-machine setup, see [the MCP guide](docs/mcp.md).
+The [portable Pi template](examples/pi-mcp.json) is opt-in: the active MCP config,
+credentials, and OAuth state stay local. OpenCode's tracked config and other
+clients' setup differences are documented in the guide.
+
 ## Memory sync
 
 To connect another Linux or macOS machine to the existing Executor Memory
