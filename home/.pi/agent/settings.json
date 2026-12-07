@@ -13,21 +13,12 @@
     "npm:@nicknisi/pi-cloak",
     "npm:pi-skill-toggle",
     "npm:pi-ponytail",
-    "git:github.com/SamuelLHuber/pi-fff",
     "npm:pi-lens",
-    {
-      "source": "git:github.com/just-joshn/pi-pstack",
-      "extensions": [],
-      "skills": [],
-      "prompts": [],
-      "themes": []
-    },
-    "npm:pi-web-access",
     "npm:context-mode",
     "git:github.com/dmmulroy/pi-claude-cli",
     "npm:pi-hide-providers"
   ],
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "defaultThinkingLevel": "medium",
   "skills": [
     "~/.codex/skills/_fiveq",
@@ -107,7 +98,6 @@
   "deviceId": "dfceb521-2795-438a-bb3d-8e1ce5d6d64d",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@nicknisi/pi-cloak\",\"scope\":\"user\"}": "0.2.2"
   }
 }
