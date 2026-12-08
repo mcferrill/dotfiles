@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (( $# > 1 )); then
+    echo "Usage: rex-sessionizer [directory]" >&2
+    exit 1
+fi
+
+for dependency in rex jq; do
+    command -v "$dependency" >/dev/null || { echo "$dependency not found" >&2; exit 1; }
+done
+
+if (( $# == 1 )); then
+    selected=$1
+else
+    selected=$(find ~/projects ~ -mindepth 1 -maxdepth 1 -type d | fzf) || exit 0
+fi
+[[ -n $selected ]] || exit 0
+[[ -d $selected ]] || { echo "Not a directory: $selected" >&2; exit 1; }
+selected=$(cd -- "$selected" && pwd -P)
+name=$(basename "$selected")
+
+client=${REX_CLIENT:-}
+if [[ -z $client ]]; then
+    client=$(rex client ls --json | jq -er '
+        [.clients[] | select(.info.kind == "app" and .connection_state == "connected")]
+        | if length == 1 then .[0].client_id
+          else error("Expected one connected Rex app; set REX_CLIENT to choose one") end
+    ')
+fi
+
+# ponytail: basename matching mirrors herdr-sessionizer; qualify labels if names collide.
+id=$(rex ls --json | jq -r --arg name "$name" '
+    [.sessions[] | select(.label == $name) | .session_id][0] // empty
+')
+if [[ -z $id ]]; then
+    id=$(rex new "$name" -c "$selected" --json | jq -er '.session_id')
+fi
+
+rex -C "$client" do session.select session_id="$id"

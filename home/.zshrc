@@ -11,7 +11,7 @@ compinit
 # completed path casing.
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' 'm:{a-z}={A-Z} l:|=* r:|=*'
 
-bindkey -s '^f' "tmux-sessionizer\n"
+bindkey -s '^f' "rex-sessionizer\n"
 
 if (( $+commands[mise] )); then
     eval "$(mise activate zsh)"

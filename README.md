@@ -201,4 +201,10 @@ On unixy systems you can put system specific configuration in ~/.files/sys.sh an
 - Ubuntu
 - Arch Linux
 
-The `bin/` directory also includes tmux and Herdr sessionizers plus small cleanup and dependency utilities.
+The `bin/` directory also includes tmux, Herdr, and Rex sessionizers plus small cleanup and dependency utilities.
+
+Run `rex-sessionizer` to pick a local directory from `~/projects` or your home directory,
+or `rex-sessionizer /path/to/project` to open one directly. It reuses Rex sessions by
+folder name and selects the connected Rex app. Requires `rex`, `jq`, and `fzf` (for
+the picker). Set `REX_CLIENT` to an app label or ID if multiple apps are connected.
+Run `python3 test-rex-sessionizer.py` to check it without a running Rex app.
