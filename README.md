@@ -113,6 +113,27 @@ The Arch-only `home-arch/.config/hypr/workspaces.lua` keeps global workspaces
 See [restore and load-order instructions](docs/omarchy-workspaces.md); linking
 alone does not activate the policy. Run `lua test-hypr-workspaces.lua` to check it.
 
+## Zoom camera light (Arch)
+
+`home-arch/.local/bin/zoom-litra` controls a USB Logitech Litra Glow without
+additional Python packages. It checks every two seconds: a native Zoom process
+or the Zoom web-app window must be open, and a camera must be active. It leaves
+brightness and color temperature unchanged and turns the light off on shutdown
+or detection errors. Unplugged lights are retried automatically.
+
+After `./install link`, enable it with
+`systemctl --user enable --now zoom-litra.service`. Disable it with
+`systemctl --user disable --now zoom-litra.service`; view logs with
+`journalctl --user -u zoom-litra.service`. It needs the graphical session's
+Hyprland environment and user write access to the Litra's `/dev/hidraw*` device
+(already provided on this machine).
+
+Camera detection uses running PipeWire camera sources or an open physical
+V4L2 camera device. A camera used by another app also counts while Zoom is open;
+a browser that keeps the device open while muted can produce a false positive.
+Run `python3 test-zoom-litra.py` for hardware-free checks, and verify a real
+Zoom camera on/off cycle after changing browsers or camera backends.
+
 ## Shared agent instructions
 
 Global agent instructions live in `home/.agents/AGENTS.md`, installed as

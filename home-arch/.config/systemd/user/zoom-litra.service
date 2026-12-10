@@ -1,0 +1,12 @@
+[Unit]
+Description=Logitech Litra Glow follows Zoom and camera activity
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/zoom-litra
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
