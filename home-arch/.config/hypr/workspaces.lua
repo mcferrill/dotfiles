@@ -12,10 +12,10 @@ workspaces.move_to_monitor = function(direction)
   return hl.dsp.workspace.move({ monitor = direction })
 end
 
--- Hyprland parks 1-5 on the laptop when HDMI disappears and returns them
--- when it reconnects. Keep 6 alive so the laptop always has a workspace.
+-- Match the physical monitor across direct and dock connections.
+-- Keep 6 alive so the laptop always has a workspace.
 for id = 1, 5 do
-  hl.workspace_rule({ workspace = tostring(id), monitor = "HDMI-A-1", default = id == 1 })
+  hl.workspace_rule({ workspace = tostring(id), monitor = "desc:Acer Technologies KG271U TATAA0028524", default = id == 1 })
 end
 for id = 6, 10 do
   hl.workspace_rule({
