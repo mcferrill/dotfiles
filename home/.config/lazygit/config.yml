@@ -1,0 +1,3 @@
+gui:
+  # Herdr identifies as Ghostty but does not draw detailed graph symbols.
+  commitGraphStyle: classic
