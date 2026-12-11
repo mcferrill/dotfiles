@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Keep a Logitech Litra Glow on only while Zoom and a camera are active."""
+
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import time
+
+PROC = Path('/proc')
+SYS = Path('/sys/class')
+
+
+def snapshot(command):
+    return json.loads(subprocess.check_output(command, timeout=3, stderr=subprocess.DEVNULL))
+
+
+def processes():
+    for process in PROC.glob('[0-9]*'):
+        try:
+            if process.stat().st_uid == os.getuid():
+                yield process, (process / 'comm').read_text().strip()
+        except (OSError, UnicodeError):
+            pass  # Processes can disappear during a scan.
+
+
+def zoom_running(procs):
+    if any(name in {'zoom', 'zoom.real', 'zoom.bin'} for _, name in procs):
+        return True
+    return any('zoom.us' in client.get('class', '').lower()
+               or 'zoom.us' in client.get('initialClass', '').lower()
+               for client in snapshot(['hyprctl', '-j', 'clients']))
+
+
+def camera_active(procs):
+    cameras = {'/dev/' + device.name for device in (SYS / 'video4linux').glob('video*')
+               if '/virtual/' not in str((device / 'device').resolve())}
+    # ponytail: an open camera fd approximates capture for direct V4L2 clients.
+    # If a browser keeps it open while muted, replace this with streaming telemetry.
+    for process, name in procs:
+        if name in {'pipewire', 'wireplumber'}:
+            continue  # PipeWire can keep devices open while suspended.
+        for fd in (process / 'fd').glob('*'):
+            try:
+                if os.readlink(fd) in cameras:
+                    return True
+            except OSError:
+                pass
+    return any(node.get('info', {}).get('state') == 'running'
+               and node.get('info', {}).get('props', {}).get('media.class') == 'Video/Source'
+               and node.get('info', {}).get('props', {}).get('device.api') in {'v4l2', 'libcamera'}
+               for node in snapshot(['pw-dump']))
+
+
+def light_device():
+    for device in (SYS / 'hidraw').glob('hidraw*'):
+        if 'HID_ID=0003:0000046D:0000C900' in (device / 'device/uevent').read_text():
+            return Path('/dev') / device.name
+    raise FileNotFoundError('Logitech Litra Glow is not connected')
+
+
+def set_light(device, on):
+    # Litra Glow HID++ illumination: https://github.com/cajus/litra-testbed
+    report = bytes([0x11, 0xff, 0x04, 0x1c, int(on)]) + bytes(15)
+    with device.open('wb', buffering=0) as output:
+        if output.write(report) != len(report):
+            raise OSError('Incomplete Litra HID write')
+
+
+def main():
+    previous = None
+    error = None
+    try:
+        while True:
+            device = None
+            try:
+                device = light_device()
+                procs = list(processes())
+                on = zoom_running(procs) and camera_active(procs)
+                state = (device, device.stat().st_ino, on)
+                if state != previous:
+                    set_light(device, on)
+                    print('Litra ' + ('on' if on else 'off'), flush=True)
+                    previous = state
+                error = None
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                previous = None
+                if str(exc) != error:
+                    print(f'Zoom/Litra: {exc}', flush=True)
+                    error = str(exc)
+                if device is not None:
+                    try:
+                        set_light(device, False)  # Unknown camera/Zoom state must not leave it on.
+                    except OSError:
+                        pass
+            time.sleep(2)
+    finally:
+        try:
+            set_light(light_device(), False)
+        except OSError:
+            pass
+
+
+if __name__ == '__main__':
+    signal.signal(signal.SIGTERM, lambda *_: exit(0))
+    main()
