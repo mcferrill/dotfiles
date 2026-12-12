@@ -43,6 +43,11 @@ assert_link() {
 run_dot link
 assert_link .zshrc home/.zshrc
 assert_link .config/nvim/init.lua home/.config/nvim/init.lua
+assert_link .config/lazygit/config.yml home/.config/lazygit/config.yml
+if [[ "$(uname -s)" == Darwin ]]; then
+    assert_link 'Library/Application Support/lazygit/config.yml' 'home-darwin/Library/Application Support/lazygit/config.yml'
+    cmp "$TEST_HOME/Library/Application Support/lazygit/config.yml" "$ROOT/home/.config/lazygit/config.yml"
+fi
 run_dot link
 
 rm "$TEST_HOME/.zshrc"
