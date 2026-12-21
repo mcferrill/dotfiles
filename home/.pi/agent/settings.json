@@ -15,8 +15,15 @@
     "npm:pi-ponytail",
     "npm:pi-lens",
     "npm:context-mode",
-    "git:github.com/dmmulroy/pi-claude-cli",
-    "npm:pi-hide-providers"
+    {
+      "source": "git:github.com/dmmulroy/pi-claude-cli",
+      "extensions": [],
+      "skills": [],
+      "prompts": [],
+      "themes": []
+    },
+    "npm:pi-hide-providers",
+    "https://github.com/earendil-works/pi-claude-code"
   ],
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "medium",
@@ -97,7 +104,7 @@
   ],
   "deviceId": "dfceb521-2795-438a-bb3d-8e1ce5d6d64d",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.2",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.7.0",
     "{\"source\":\"npm:@nicknisi/pi-cloak\",\"scope\":\"user\"}": "0.2.2"
   }
 }
