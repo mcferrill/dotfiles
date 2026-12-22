@@ -15,13 +15,6 @@
     "npm:pi-ponytail",
     "npm:pi-lens",
     "npm:context-mode",
-    {
-      "source": "git:github.com/dmmulroy/pi-claude-cli",
-      "extensions": [],
-      "skills": [],
-      "prompts": [],
-      "themes": []
-    },
     "npm:pi-hide-providers",
     "https://github.com/earendil-works/pi-claude-code"
   ],
